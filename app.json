@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Banco Estado",
+    "slug": "bancoestado",
+    "splash": {
+      "image": "./assets/splash.png",
+      "backgroundColor": "#ffffff",
+      "resizeMode": "contain"
+    },
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "package": "com.bancoestado.app",
+      "icon": "./assets/icon.png",
+      "userInterfaceStyle": "automatic",
+      "runtimeVersion": "1.0.0"
+    },
+    "androidStatusBar": {
+      "backgroundColor": "#ffffff",
+      "barStyle": "dark-content"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-video",
+      "react-native-video"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "415ac4a5-ab1e-4fe8-946d-8d87818f6a7e"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/415ac4a5-ab1e-4fe8-946d-8d87818f6a7e"
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    }
+  }
+}

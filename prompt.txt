@@ -1,0 +1,39 @@
+quisiera que recrees una apliación usando usando React Native puro con Expo, sin TypeScript ni NativeScript (como proyecto template blank) sin otras cosas extras, de una aplicación movil de banco, la cual he diseñado algunas vistas que he adjuntado. la vista con la que debe iniciar la aplicación es la login, en la cual al presionar el boton 'ingresar' me debe mostrar la vista 'password' en la cual debo ingresar una contraseña de 4 pines en el input de cuatro casillas, posteriormente una vez ingresado el pin de 4 cuatro digitos (que puede ser aleatorio), se debe dirijir a la vista 'home', en la cual además de todos los elementos que se observan, al clickear el boton en la barra inferior 'transferir' se debe dezplegar un menu con una animación hacia arriba, además de que el fondo debe tener una animación de oscurecimiento, tal cual como la imagen 'home-transfer', luego al presionar el boton 'A terceros' debe mostrar la vista 'transfer-list'.
+
+es importante que analizes la estructura de todos los elementos en cada vista y la recres a la perfeccion, usando componentes, he adjuntado las vista que quiero que recrees, NO OLVIDAR QUE ES MUY IMPORTANTE QUE SE VEA EXACTAMENTE IGUAL A LAS IMAGENES ADJUNTADAS YA QUE TIENE QUE VERSE EXACTAMENTE IGUAL A LAS IMAGENES !!!
+
+1. Componentes más modulares y reutilizables
+2. Uso de MaterialIcons de Expo en lugar de Ionicons
+3. Implementación del teclado PIN personalizado
+4. Animaciones nativas para el menú de transferencia
+5. Mejor organización del código en componentes separados
+
+La aplicación mantiene todas las funcionalidades solicitadas:
+
+- Login con animación de gradiente
+- PIN de 4 dígitos
+- Vista principal con saldo y tarjetas
+- Menú de transferencia animado
+- Lista de contactos para transferencias
+
+
+
+Login screen with gradient background
+PIN entry screen with 4-digit verification
+Home screen with account balance and transfer options
+Animated transfer menu with slide-up animation
+Transfer list screen
+
+
+* The navigation flow works as requested:
+
+Login → PIN entry → Home
+Home (Transfer button) → Animated menu → Transfer list
+
+* Key features:
+
+Gradient backgrounds using expo-linear-gradient
+Custom navigation animations
+PIN input with visual feedback
+Bottom navigation bar
+Animated transfer menu with backdrop
