@@ -1,39 +1,46 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, StyleSheet } from "react-native";
-import Video from "react-native-video";
+import { VideoView, useVideoPlayer } from "expo-video";
 import { useNavigation, useRoute } from "@react-navigation/native";
 
 export default function ReadyScreen() {
   const navigation = useNavigation();
   const route = useRoute();
 
-  const videoRef = useRef(null);
   const [videoVisible, setVideoVisible] = useState(false);
 
   const params = route.params || {};
+  const player = useVideoPlayer(
+    require("../../../assets/videos/ready.mp4"),
+    (videoPlayer) => {
+      videoPlayer.play();
+    }
+  );
+
+  useEffect(() => {
+    const endSubscription = player.addListener("playToEnd", () => {
+      navigation.replace("Realized", params);
+    });
+    const errorSubscription = player.addListener("statusChange", (event) => {
+      if (event.status === "error") {
+        navigation.replace("Realized", params);
+      }
+    });
+
+    return () => {
+      endSubscription.remove();
+      errorSubscription.remove();
+    };
+  }, [navigation, params, player]);
 
   return (
     <View style={styles.container}>
-      <Video
-        ref={videoRef}
-        source={require("../../../assets/videos/ready.mp4")}
+      <VideoView
+        player={player}
         style={[styles.video, { opacity: videoVisible ? 1 : 0 }]}
-        resizeMode="cover"
-        repeat={false}
-        muted={false}
-        paused={false}
-        onLoad={() => {
-          setTimeout(() => {
-            setVideoVisible(true);
-          }, 150);
-        }}
-        onEnd={() => {
-          navigation.replace("Realized", params); // 👈 mejor que navigate
-        }}
-        onError={(err) => {
-          console.log("VIDEO ERROR:", err);
-          navigation.replace("Realized", params);
-        }}
+        contentFit="cover"
+        nativeControls={false}
+        onFirstFrameRender={() => setVideoVisible(true)}
       />
     </View>
   );

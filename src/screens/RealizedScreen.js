@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ScrollView,
   Text,
+  useWindowDimensions,
 } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import StyledText from "../components/common/StyledText";
@@ -13,9 +14,9 @@ import StyledButton from "../components/common/StyledButton";
 import { COLORS, FONT_SIZES } from "../styles";
 import { getUser, saveTransfer, updateUserBalance } from "../storage";
 import { limpiarRut } from "../utils/utils";
-import Separator from "../components/common/Separator";
 
 export default function RealizedScreen() {
+  const { width: screenWidth } = useWindowDimensions();
   const navigation = useNavigation();
   const route = useRoute();
   const { fullname, rut, bank, accountType, accountNumber, amount } =
@@ -122,25 +123,10 @@ export default function RealizedScreen() {
       <View style={styles.topLine} />
 
       <ScrollView
-        style={{
-          paddingVertical: 0,
-          paddingHorizontal: 40,
-          paddingTop: 18,
-          marginBottom: -200,
-        }}
+        contentContainerStyle={styles.scrollContent}
       >
-        <Image
-          source={backgroundImg}
-          style={styles.backgroundBottom}
-          resizeMode="contain"
-        />
         <View style={styles.backgroundContainer}>
-          <Image
-            source={backgroundSeal}
-            style={styles.backgroundSpecific}
-            resizeMode="contain"
-          />
-          <Image source={checkImg} style={styles.check}></Image>
+          <Image source={checkImg} style={styles.check} resizeMode="contain" />
         </View>
 
         <StyledText
@@ -152,6 +138,7 @@ export default function RealizedScreen() {
           Comprobante de Transferencia
         </StyledText>
 
+        <View style={styles.detailsContainer}>
         <View style={styles.detailContainer}>
           <StyledText
             color="primary"
@@ -284,9 +271,14 @@ export default function RealizedScreen() {
             </StyledText>
           </View>
         </View>
-        <Separator />
+        <View style={styles.separator}>
+          {Array.from({ length: 30 }).map((_, index) => (
+            <View key={index} style={styles.separatorDash} />
+          ))}
+        </View>
+        </View>
 
-        <View style={{ marginTop: 10 }}>
+        <View style={styles.metadataContainer}>
           <View style={styles.compactRow}>
             <StyledText
               color="primary"
@@ -339,24 +331,35 @@ export default function RealizedScreen() {
               {generateRandomNumber()}
             </StyledText>
           </View>
+          <Image
+            source={backgroundSeal}
+            style={styles.backgroundSpecific}
+            resizeMode="contain"
+          />
         </View>
-        <StyledButton
-          title="Compartir comprobante"
-          enabled
-          source={shareImg}
-          style={{ marginTop: 84 }}
-        />
-        <View style={styles.btnOther}>
-          <StyledText color="blue" font="number-bold" size="medium">
-            Realizar otra transferencia
-          </StyledText>
+        <View style={styles.bottomActions}>
+          <Image
+            source={backgroundImg}
+            style={[styles.backgroundBottom, { width: screenWidth }]}
+            resizeMode="contain"
+          />
+          <StyledButton
+            title="Compartir comprobante"
+            enabled
+            source={shareImg}
+          />
+          <View style={styles.btnOther}>
+            <StyledText color="blue" font="number-bold" size="medium">
+              Realizar otra transferencia
+            </StyledText>
+          </View>
+          <Pressable
+            style={styles.backButton}
+            onPress={handleContinue}
+          >
+            <Text style={styles.btnBack}>Ir al inicio</Text>
+          </Pressable>
         </View>
-        <Pressable
-          style={{ marginTop: 24, alignItems: "center" }}
-          onPress={handleContinue}
-        >
-          <Text style={styles.btnBack}>Ir al inicio</Text>
-        </Pressable>
       </ScrollView>
     </View>
   );
@@ -367,6 +370,46 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "flex-start",
     backgroundColor: "#fff",
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 40,
+    paddingTop: 40,
+    paddingBottom: 20,
+  },
+  bottomActions: {
+    marginTop: 110,
+    position: "relative",
+  },
+  metadataContainer: {
+    alignSelf: "center",
+    width: "100%",
+    maxWidth: 360,
+    marginTop: 10,
+    position: "relative",
+  },
+  detailsContainer: {
+    alignSelf: "center",
+    width: "100%",
+    maxWidth: 360,
+  },
+  separator: {
+    width: "100%",
+    height: 2,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 14,
+  },
+  separatorDash: {
+    width: 7,
+    height: 1,
+    borderRadius: 1,
+    backgroundColor: "#cececebb",
+  },
+  backButton: {
+    marginTop: 24,
+    alignItems: "center",
   },
   detailContainer: {
     flexDirection: "row",
@@ -384,15 +427,15 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   atribute: {
-    width: 140,
+    width: "50%",
   },
   atribute2: {
-    width: 140,
+    width: "50%",
     gap: 6,
   },
   detail: {
-    flex: 1,
-    paddingLeft: 35,
+    width: "50%",
+    paddingLeft: 0,
     flexWrap: "wrap",
   },
   shareContainer: {
@@ -408,23 +451,26 @@ const styles = StyleSheet.create({
   },
   backgroundContainer: {
     position: "absolute",
-    width: "100%",
-    height: "100%",
+    top: 0,
+    left: -40,
+    right: -40,
+    height: 50,
+    paddingTop: 66,
     alignItems: "center",
+    justifyContent: "center",
   },
   backgroundBottom: {
     position: "absolute",
-    left: -48,
-    top: "35%",
-    width: "150%",
-    zIndex: -1,
+    left: -40,
+    top: -60,
+    height: 300,
   },
   backgroundSpecific: {
     position: "absolute",
-    top: "62.9%",
-    left: "86%",
-    width: 52,
-    height: 52,
+    right: -12,
+    top: 8,
+    width: 46,
+    height: 46,
   },
   fixedBackgroundBottom: {
     position: "absolute",
@@ -478,8 +524,8 @@ const styles = StyleSheet.create({
   },
 
   detailCompact: {
-    flex: 1,
-    paddingLeft: 35,
+    width: "50%",
+    paddingLeft: 0,
     flexWrap: "wrap",
     lineHeight: 18,
   },

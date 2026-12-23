@@ -99,6 +99,8 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+    zIndex: 50,
+    elevation: 50,
     justifyContent: "flex-end",
   },
   overlay: {
@@ -107,6 +109,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+    zIndex: 1,
     backgroundColor: "rgba(0, 0, 0, 0.5)",
   },
   transferMenu: {
@@ -114,10 +117,12 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     position: "absolute",
     bottom: 0,
+    zIndex: 2,
+    elevation: 51,
     backgroundColor: "#fff",
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
-    paddingBottom: 16,
+    paddingBottom: 90,
   },
   transferHeader: {
     flexDirection: "row",

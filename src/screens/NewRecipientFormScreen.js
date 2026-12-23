@@ -143,7 +143,7 @@ export default function NewRecipientFormScreen() {
           Selecciona el tipo de cuenta
         </Text>
 
-        <View style={{ flexDirection: "row", gap: 8, marginTop: 16 }}>
+        <View style={{ flexDirection: "row", gap: 10, marginTop: 16 }}>
           <BlueButton
             title="CuentaRut"
             state={buttons.CuentaRut}

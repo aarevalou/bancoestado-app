@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   TextInput,
   Text,
+  Platform,
 } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import TitleHeader from "../components/common/TitleHeader";
@@ -72,7 +73,7 @@ export default function ConfirmFormScreen() {
     simulateLoading(
       navigation,
       route,
-      "Ready",
+      Platform.OS === "web" ? "Realized" : "Ready",
       {
         fullname,
         rut,

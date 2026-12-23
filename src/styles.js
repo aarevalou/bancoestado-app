@@ -1,12 +1,10 @@
 import { StyleSheet, Dimensions, Animated } from "react-native";
-import { PixelRatio } from "react-native";
 
 const { width } = Dimensions.get("window");
 
-const ZOOM = 0.86;
-const scale = PixelRatio.get();
+export const ZOOM = 0.98;
 
-const z = (n) => ((n * ZOOM) / scale) * scale;
+export const z = (n) => n * ZOOM;
 
 export const toggleProfile = (
   profileSlideAnim,

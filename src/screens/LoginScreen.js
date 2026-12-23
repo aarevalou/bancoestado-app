@@ -9,9 +9,8 @@ import {
   Modal,
   TouchableOpacity,
 } from "react-native";
-import Video from "react-native-video";
+import { VideoView, useVideoPlayer } from "expo-video";
 import { Animated, Easing } from "react-native";
-import { Platform } from "react-native";
 import { COLORS } from "../styles";
 import StyledText from "../components/common/StyledText";
 import LoginForm from "../components/login/LoginForm";
@@ -38,7 +37,14 @@ export default function LoginScreen() {
   }, []);
 
   const [videoVisible, setVideoVisible] = useState(false);
-  const videoRef = useRef(null);
+  const bannerPlayer = useVideoPlayer(
+    require("../../assets/videos/banner.mp4"),
+    (player) => {
+      player.loop = true;
+      player.muted = true;
+      player.play();
+    }
+  );
 
   const [tapCount, setTapCount] = useState(0);
   const timeoutRef = useRef(null);
@@ -143,46 +149,20 @@ export default function LoginScreen() {
             backgroundColor: "#fff",
           }}
         >
-          {Platform.OS === "web" ? (
-            <video
-              src={require("../../assets/videos/banner.mp4")}
-              style={{
-                width: "102%",
+          <VideoView
+            player={bannerPlayer}
+            style={[
+              {
+                width: "100%",
                 height: "100%",
-                objectFit: "cover",
-                objectPosition: "center 26%",
-                transform: "translateX(-4px)",
-              }}
-              autoPlay
-              loop
-              muted
-            />
-          ) : (
-            <Video
-              ref={videoRef}
-              source={require("../../assets/videos/banner.mp4")}
-              style={[
-                {
-                  width: "100%",
-                  height: 150,
-                  transform: [{ translateY: -16 }, { translateX: -2 }],
-                },
-                { opacity: videoVisible ? 1 : 0 },
-              ]}
-              resizeMode="cover"
-              repeat
-              muted
-              paused={false}
-              onLoad={() => {
-                videoRef.current?.seek(0.5); // inicia en 0.5s si quieres
-              }}
-              onReadyForDisplay={() => {
-                setTimeout(() => {
-                  setVideoVisible(true);
-                }, 150); // delay para evitar flash negro
-              }}
-            />
-          )}
+                transform: [{ translateY:1 }, { translateX: 0 }],
+              },
+              { opacity: videoVisible ? 1 : 0 },
+            ]}
+            contentFit="cover"
+            nativeControls={false}
+            onFirstFrameRender={() => setVideoVisible(true)}
+          />
         </View>
         <Image
           source={require("../../assets/banco-estado-logo.png")}
@@ -374,7 +354,7 @@ export default function LoginScreen() {
             <View style={styles.invisible} />
           </View>
         </Animated.View>
-        <Modal visible={showLoginForm} transparent animationType="none">
+        <Modal visible={showLoginForm} transparent={true} animationType="none">
           <View style={styles.modalContainer}>
             <LoginForm
               onSuccess={(shouldNavigate = true) => {
@@ -546,7 +526,10 @@ const styles = StyleSheet.create({
     marginVertical: 4,
   },
   modalContainer: {
-    flex: 1,
-    justifyContent: "flex-start",
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
 });

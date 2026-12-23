@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { View, Pressable, Animated, StyleSheet, Image, Share, Modal, Dimensions } from "react-native";
+import { View, Pressable, Animated, StyleSheet, Image, Share } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import StyledText from "../common/StyledText";
@@ -13,14 +13,12 @@ export default function AccountCard() {
 
   const [balance, setBalance] = useState(0);
   const [rut, setRut] = useState(0);
-  const [userName, setUserName] = useState("");
   const [lastTransfers, setLastTransfers] = useState([]);
   const [isActionsMenuVisible, setActionsMenuVisible] = useState(false);
-  const [isShareSheetVisible, setShareSheetVisible] = useState(false);
   const [isRefreshingBalance, setRefreshingBalance] = useState(false);
   const balanceRefreshAnim = useRef(new Animated.Value(0)).current;
-  const shareBackdropAnim = useRef(new Animated.Value(0)).current;
-  const shareSheetAnim = useRef(new Animated.Value(Dimensions.get("window").height)).current;
+
+  getTransfers().then((data) => console.log("DATOS:", data));
 
   useEffect(() => {
     async function fetchTransfers() {
@@ -40,7 +38,6 @@ export default function AccountCard() {
       if (user) {
         setBalance(user.balance || 0);
         setRut(user.rut || "0000");
-        setUserName(user.name || "");
       }
     }
     fetchUser();
@@ -86,72 +83,10 @@ export default function AccountCard() {
 
   const shareAccount = async () => {
     setActionsMenuVisible(false);
-    shareBackdropAnim.setValue(0);
-    shareSheetAnim.setValue(Dimensions.get("window").height);
-    setShareSheetVisible(true);
-    requestAnimationFrame(() => {
-      Animated.parallel([
-        Animated.timing(shareBackdropAnim, {
-          toValue: 0.28,
-          duration: 200,
-          useNativeDriver: true,
-        }),
-        Animated.timing(shareSheetAnim, {
-          toValue: 0,
-          duration: 260,
-          useNativeDriver: true,
-        }),
-      ]).start();
+    await Share.share({
+      message: `CuentaRUT BancoEstado\nNúmero de cuenta: 0000${rut}`,
     });
   };
-
-  const closeShareSheet = (onClosed) => {
-    Animated.parallel([
-      Animated.timing(shareBackdropAnim, {
-        toValue: 0,
-        duration: 180,
-        useNativeDriver: true,
-      }),
-      Animated.timing(shareSheetAnim, {
-        toValue: Dimensions.get("window").height,
-        duration: 220,
-        useNativeDriver: true,
-      }),
-    ]).start(({ finished }) => {
-      if (finished) {
-        setShareSheetVisible(false);
-        if (onClosed) requestAnimationFrame(onClosed);
-      }
-    });
-  };
-
-  const shareAccountWithContact = () => {
-    const rutDigits = String(rut).replace(/\D/g, "");
-    const rutBody = rutDigits.slice(0, -1);
-    const formattedRut = rutDigits.length > 1
-      ? `${rutBody}-${rutDigits.slice(-1)}`
-      : String(rut);
-    const accountNumber = `000${rutBody}`;
-
-    closeShareSheet(() => Share.share({
-      message: `Comparte los datos de tu CuentaRUT para que te transfieran\n\n${userName}\n${formattedRut}\nBancoEstado\nCuentaRUT\n${accountNumber}`,
-    }));
-  };
-
-  const closeShareSheetFromModal = () => {
-    if (isShareSheetVisible) {
-      closeShareSheet();
-    } else {
-      setShareSheetVisible(false);
-    }
-  };
-
-  const rutDigits = String(rut).replace(/\D/g, "");
-  const rutBody = rutDigits.slice(0, -1);
-  const formattedRut = rutDigits.length > 1
-    ? `${rutBody}-${rutDigits.slice(-1)}`
-    : String(rut);
-  const accountNumber = `000${rutBody}`;
 
   const refreshOverlayStyle = {
     backgroundColor: balanceRefreshAnim.interpolate({
@@ -194,10 +129,10 @@ export default function AccountCard() {
             <Pressable style={styles.menuAction} onPress={refreshBalance}>
               <Ionicons name="sync-outline" size={24} color={COLORS.blue} />
               <View style={styles.menuActionText}>
-                <StyledText color="blue" size="medium" font="bold">
+                <StyledText color="blue" size="medium2" font="bold">
                   Actualizar saldo
                 </StyledText>
-                <StyledText color="primary" size="subtitle" font="regular" style={styles.availableText}>
+                <StyledText color="primary" size="normal" font="regular" style={styles.availableText}>
                   (Disponible ahora)
                 </StyledText>
               </View>
@@ -205,84 +140,12 @@ export default function AccountCard() {
             <View style={styles.menuDivider} />
             <Pressable style={styles.shareAction} onPress={shareAccount}>
               <Ionicons name="share-social-outline" size={24} color={COLORS.blue} />
-              <StyledText color="blue" size="medium" font="bold" style={styles.shareActionText}>
+              <StyledText color="blue" size="medium2" font="bold" style={styles.shareActionText}>
                 Compartir cuenta
               </StyledText>
             </Pressable>
           </View>
         )}
-
-        <Modal
-          visible={isShareSheetVisible}
-          transparent
-          animationType="none"
-          statusBarTranslucent
-          onRequestClose={closeShareSheetFromModal}
-        >
-          <View style={styles.shareModalOverlay}>
-            <Animated.View
-              pointerEvents="none"
-              style={[StyleSheet.absoluteFill, styles.shareBackdrop, { opacity: shareBackdropAnim }]}
-            />
-            <Pressable
-              style={StyleSheet.absoluteFill}
-              onPress={closeShareSheetFromModal}
-              accessibilityRole="button"
-              accessibilityLabel="Cerrar datos de la cuenta"
-            />
-            <Animated.View
-              style={[styles.shareSheet, { transform: [{ translateY: shareSheetAnim }] }]}
-            >
-              <StyledText
-                color="primary"
-                size="medium2"
-                font="number-bold"
-                style={styles.shareSheetTitle}
-              >
-                Comparte los datos de tu CuentaRUT para que te transfieran
-              </StyledText>
-
-              <View style={styles.shareAccountDetails}>
-                <StyledText color="primary" size="normal" font="number-regular" style={styles.shareDetail}>
-                  {userName.toUpperCase()}
-                </StyledText>
-                <StyledText color="primary" size="normal" font="number-regular" style={styles.shareDetail}>
-                  {formattedRut}
-                </StyledText>
-                <StyledText color="primary" size="normal" font="number-regular" style={styles.shareDetail}>
-                  BancoEstado
-                </StyledText>
-                <StyledText color="primary" size="normal" font="number-regular" style={styles.shareDetail}>
-                  CuentaRUT
-                </StyledText>
-                <StyledText color="primary" size="normal" font="number-regular" style={styles.shareDetail}>
-                  {accountNumber}
-                </StyledText>
-              </View>
-
-              <Pressable
-                style={styles.shareContactButton}
-                onPress={shareAccountWithContact}
-                accessibilityRole="button"
-              >
-                <Ionicons name="share-social-outline" size={24} color={COLORS.white} />
-                <StyledText color="white" size="medium" font="bold" style={styles.shareContactText}>
-                  Compartir a un contacto
-                </StyledText>
-              </Pressable>
-
-              <Pressable
-                style={styles.backButton}
-                onPress={closeShareSheetFromModal}
-                accessibilityRole="button"
-              >
-                <StyledText color="blue" size="medium" font="bold">
-                  Volver
-                </StyledText>
-              </Pressable>
-            </Animated.View>
-          </View>
-        </Modal>
 
         <View style={styles.balanceRow}>
           <View style={styles.balanceValueContainer}>
@@ -298,7 +161,7 @@ export default function AccountCard() {
               <Animated.View pointerEvents="none" style={[styles.balanceRefreshOverlay, refreshOverlayStyle]} />
             )}
           </View>
-          <Image source={require("../../../assets/images/common/icons/eye.png")} style={{ width: 19, height: 12, marginTop: -11 }} />
+          <Image source={require("../../../assets/images/common/icons/eye.png")} style={{ width: 19, height: 12, marginTop: -2 }} />
         </View>
         <StyledText color="primary" size="medium">
           Saldo disponible
@@ -383,56 +246,6 @@ const styles = StyleSheet.create({
   shareActionText: {
     flex: 1,
     textAlign: "center",
-  },
-  shareModalOverlay: {
-    flex: 1,
-    justifyContent: "flex-end",
-  },
-  shareBackdrop: {
-    backgroundColor: "rgba(0, 0, 0, 1)",
-  },
-  shareSheet: {
-    width: "100%",
-    minHeight: "44%",
-    maxHeight: "85%",
-    backgroundColor: COLORS.white,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    paddingTop: 44,
-    paddingBottom: 24,
-    paddingHorizontal: 22,
-  },
-  shareSheetTitle: {
-    textAlign: "center",
-    marginBottom: 6,
-  },
-  shareAccountDetails: {
-    marginBottom: 26,
-  },
-  shareDetail: {
-    lineHeight: 26,
-  },
-  shareContactButton: {
-    minHeight: 38,
-    borderRadius: 24,
-    backgroundColor: COLORS.blue,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 10,
-    marginBottom: 12,
-  },
-  shareContactText: {
-    marginLeft: 8,
-    textAlign: "center",
-  },
-  backButton: {
-    minHeight: 38,
-    borderRadius: 24,
-    borderWidth: 1.5,
-    borderColor: COLORS.blue,
-    alignItems: "center",
-    justifyContent: "center",
   },
   balanceRow: {
     flexDirection: "row",

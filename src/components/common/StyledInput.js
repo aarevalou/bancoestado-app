@@ -58,12 +58,26 @@ const StyledInput = ({
   }, [list]);
 
   const handleChangeText = (text) => {
-    const formattedText = isRUT ? formatRUT(text) : text;
-    setValue(formattedText);
-    onChangeText?.(formattedText);
+    const nextValue = isRUT ? text.replace(/[^0-9kK]/g, "") : text;
+    setValue(nextValue);
+    onChangeText?.(nextValue);
     if (isRUT) {
-      const isValid = formattedText.replace(/[^0-9kK]/g, "").length >= 8;
+      const isValid = nextValue.length >= 8;
       onValidate?.(isValid);
+    }
+  };
+
+  const handleFocus = () => {
+    setIsFocused(true);
+    if (isRUT) {
+      setValue((currentValue) => currentValue?.replace(/[^0-9kK]/g, "") ?? "");
+    }
+  };
+
+  const handleBlur = () => {
+    setIsFocused(false);
+    if (isRUT) {
+      setValue((currentValue) => formatRUT(currentValue || ""));
     }
   };
 
@@ -200,6 +214,8 @@ const StyledInput = ({
               // Android nativo
               <Picker
                 selectedValue={value}
+                dropdownIconColor={COLORS.primary}
+                selectionColor={COLORS.blue}
                 onValueChange={(itemValue) => {
                   if (itemValue === null) return;
                   setValue(itemValue);
@@ -251,8 +267,8 @@ const StyledInput = ({
             value={value}
             editable={editable !== false}
             onChangeText={handleChangeText}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
           />
         )}
       </Animated.View>
@@ -302,28 +318,30 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "transparent", // sin fondo oscuro
+    backgroundColor: "rgba(0, 0, 0, 0.65)",
   },
   modalContainer: {
     marginTop: 50,
-    width: "60%",
+    width: "72%",
     maxHeight: "83.5%",
-    backgroundColor: COLORS.white,
+    backgroundColor: "#202124",
     borderRadius: 15,
+    borderWidth: 1,
+    borderColor: "#45484e",
     shadowOffset: { width: 0, height: 0 },
-    shadowColor: COLORS.primary,
-    shadowOpacity: 0.2,
+    shadowColor: "#000",
+    shadowOpacity: 0.35,
     shadowRadius: 20,
   },
   optionItem: {
     paddingVertical: 12,
     borderBottomWidth: 0.7,
-    borderBottomColor: COLORS.gray2, // líneas personalizadas
+    borderBottomColor: "#45484e",
   },
   optionText: {
     fontSize: FONT_SIZES.title,
     paddingLeft: 35,
-    color: COLORS.primary,
+    color: COLORS.white,
   },
 });
 

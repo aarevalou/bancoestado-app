@@ -2,11 +2,6 @@
   "expo": {
     "name": "Banco Estado",
     "slug": "bancoestado",
-    "splash": {
-      "image": "./assets/splash.png",
-      "backgroundColor": "#ffffff",
-      "resizeMode": "contain"
-    },
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,6 +16,7 @@
       "package": "com.bancoestado.app",
       "icon": "./assets/icon.png",
       "userInterfaceStyle": "automatic",
+      "softwareKeyboardLayoutMode": "pan",
       "runtimeVersion": "1.0.0"
     },
     "androidStatusBar": {
@@ -29,8 +25,7 @@
     },
     "plugins": [
       "expo-font",
-      "expo-video",
-      "react-native-video"
+      "expo-video"
     ],
     "extra": {
       "eas": {

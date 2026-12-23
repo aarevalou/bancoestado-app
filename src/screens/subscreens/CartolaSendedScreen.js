@@ -1,5 +1,5 @@
-import React, { useRef, useState } from "react";
-import Video from "react-native-video";
+import React, { useState } from "react";
+import { VideoView, useVideoPlayer } from "expo-video";
 import { View, StyleSheet, Pressable } from "react-native";
 import StyledButton from "../../components/common/StyledButton";
 import StyledText from "../../components/common/StyledText";
@@ -7,27 +7,23 @@ import { COLORS } from "../../styles";
 
 const CartolaSendedScreen = ({ navigation }) => {
   const [videoVisible, setVideoVisible] = useState(false);
-  const videoRef = useRef(null);
+  const player = useVideoPlayer(
+    require("../../../assets/videos/check-cartola.mp4"),
+    (videoPlayer) => {
+      videoPlayer.muted = true;
+      videoPlayer.play();
+    }
+  );
 
   return (
     <View style={styles.content}>
       <View style={styles.videoContainer}>
-        <Video
-          ref={videoRef}
-          source={require("../../../assets/videos/check-cartola.mp4")}
+        <VideoView
+          player={player}
           style={[styles.video, { opacity: videoVisible ? 1 : 0 }]}
-          resizeMode="cover"
-          repeat={false}
-          muted
-          paused={false}
-          onLoad={() => {
-            videoRef.current?.seek(0.5);
-          }}
-          onReadyForDisplay={() => {
-            setTimeout(() => {
-              setVideoVisible(true);
-            }, 150); // prueba 100, 150 o 200
-          }}
+          contentFit="cover"
+          nativeControls={false}
+          onFirstFrameRender={() => setVideoVisible(true)}
         />
       </View>
 

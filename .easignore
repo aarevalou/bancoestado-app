@@ -1,0 +1,28 @@
+# Dependencies and local Expo output
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Previous build artifacts are not inputs to a new build
+builds/
+android/.gradle/
+android/app/build/
+
+# Native local credentials and generated files
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Tooling and local environment files
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+.env*.local
+*.tsbuildinfo

@@ -16,38 +16,43 @@ const SERVICE_ITEM_WIDTH = 101;
 const servicesData = [
   {
     id: "1",
-    title: "Aportar a TECHO-",
-    image: require("../../../assets/images/home_view/icons/service1.png"),
-  },
-    {
-    id: "2",
-    title: "Cruz Roja",
-    image: require("../../../assets/images/home_view/icons/service2.png"),
-  },
-  {
-    id: "3",
     title: "Ahorro a tu medida",
     image: require("../../../assets/images/home_view/icons/service3.png"),
   },
   {
-    id: "4",
+    id: "2",
     title: "Pagar Servicios",
     image: require("../../../assets/images/home_view/icons/service4.png"),
   },
   {
-    id: "5",
+    id: "3",
     title: "Pagar productos",
-    image: require("../../../assets/images/home_view/icons/service9.png"),
+    image: require("../../../assets/images/home_view/icons/service10.png"),
+  },
+  {
+    id: "4",
+    title: "Enviar dinero al extranjero",
+    image: require("../../../assets/images/home_view/icons/service11.png"),
+  },
+  {
+    id: "5",
+    title: "Seguros",
+    image: require("../../../assets/images/home_view/icons/service5.png"),
   },
   {
     id: "6",
+    title: "Beneficios",
+    image: require("../../../assets/images/home_view/icons/service6.png"),
+  },
+  {
+    id: "7",
     title: "Mis documentos",
     image: require("../../../assets/images/home_view/icons/service8.png"),
   },
   {
-    id: "7",
-    title: "Productos para retiro",
-    image: require("../../../assets/images/home_view/icons/service7.png"),
+    id: "8",
+    title: "Productos disponibles para retiro",
+    image: require("../../../assets/images/home_view/icons/service9.png"),
   },
 ];
 export default function ServicesGrid() {
@@ -113,7 +118,7 @@ export default function ServicesGrid() {
                 />
                 <StyledText
                   color="primary"
-                  size="normal"
+                  size="subtitle"
                   font="regular"
                   style={styles.cardText}
                   numberOfLines={2}

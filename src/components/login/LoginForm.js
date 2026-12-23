@@ -3,7 +3,6 @@ import {
   View,
   TextInput,
   StyleSheet,
-  KeyboardAvoidingView,
   Text,
   TouchableOpacity,
   Keyboard,
@@ -17,9 +16,7 @@ export default function LoginForm({ onSuccess }) {
   const inputs = useRef([]);
 
   const handleChange = (text, index) => {
-    if (text.length > 1) {
-      text = text.charAt(text.length - 1);
-    }
+    if (text.length > 1) text = text.charAt(text.length - 1);
 
     const newCode = [...code];
     newCode[index] = text;
@@ -31,22 +28,20 @@ export default function LoginForm({ onSuccess }) {
 
     if (newCode.join("").length === 4) {
       Keyboard.dismiss();
-      setTimeout(() => {
-        onSuccess();
-      }, 300);
+      setTimeout(() => onSuccess(), 300);
     }
   };
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior="padding">
+    <View style={styles.container}>
       <TouchableOpacity
-        style={{ position: "absolute", top: 5, right: 20 }}
+        style={styles.closeButton}
         onPress={() => {
           Keyboard.dismiss();
           onSuccess(false);
         }}
       >
-        <Text style={{ fontSize: 35, color: COLORS.soft }}>×</Text>
+        <Text style={styles.closeText}>×</Text>
       </TouchableOpacity>
 
       <View style={styles.formContainer}>
@@ -54,10 +49,12 @@ export default function LoginForm({ onSuccess }) {
           source={require("../../../assets/images/login_view/icons/lock.png")}
           style={styles.lockIcon}
           resizeMode="contain"
-        ></Image>
+        />
+
         <StyledText font="extrabold" size="menu">
           Ingresa tu clave
         </StyledText>
+
         <View style={styles.inputsContainer}>
           {code.map((digit, index) => (
             <TextInput
@@ -69,31 +66,45 @@ export default function LoginForm({ onSuccess }) {
               onChangeText={(text) => handleChange(text, index)}
               value={code[index] !== "" ? "•" : ""}
               selectionColor={COLORS.blue}
-              editable={true}
+              editable
               selectTextOnFocus={false}
               showCursor={false}
             />
           ))}
         </View>
+
         <TouchableOpacity>
           <StyledText color="blue" font="extrabold" size="medium">
             ¿Problemas con tu clave?
           </StyledText>
         </TouchableOpacity>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    height: "100%",
-    marginTop: "28%",
+    position: "absolute",
+    top: "13%",
+    left: 0,
+    right: 0,
+    bottom: -1000,
+    width: "100%",
     backgroundColor: "white",
-    paddingHorizontal: 20,
+    paddingHorizontal: 30,
     alignItems: "center",
     justifyContent: "flex-start",
-    paddingTop: 100,
+    paddingTop: 90,
+  },
+  closeButton: {
+    position: "absolute",
+    top: 5,
+    right: 20,
+  },
+  closeText: {
+    fontSize: 35,
+    color: COLORS.soft,
   },
   formContainer: {
     alignItems: "center",
@@ -102,11 +113,6 @@ const styles = StyleSheet.create({
     width: 55,
     height: 55,
     marginBottom: 30,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 20,
   },
   inputsContainer: {
     flexDirection: "row",
@@ -119,7 +125,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderWidth: 2,
-    borderColor: COLORS.gray, // borde plomo
+    borderColor: COLORS.gray,
     borderRadius: 6,
     textAlign: "center",
     textAlignVertical: "center",
@@ -127,12 +133,6 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
     fontSize: 28,
     backgroundColor: "#fff",
-    color: COLORS.blue, // punto azul
-  },
-
-  forgotText: {
-    color: "#4169e1",
-    fontWeight: "bold",
-    marginTop: 10,
+    color: COLORS.blue,
   },
 });

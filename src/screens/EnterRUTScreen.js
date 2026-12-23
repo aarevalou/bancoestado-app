@@ -5,7 +5,7 @@ import TitleHeader from "../components/common/TitleHeader";
 import StyledText from "../components/common/StyledText";
 import StyledInput from "../components/common/StyledInput";
 import StyledButton from "../components/common/StyledButton";
-import { simulateLoading } from "../utils/utils";
+import { formatRUT, simulateLoading } from "../utils/utils";
 
 export default function EnterRUTScreen() {
   const [isValidRUT, setIsValidRUT] = useState(false);
@@ -30,7 +30,7 @@ export default function EnterRUTScreen() {
       navigation,
       route,
       "NewRecipient",
-      { rut },
+      { rut: formatRUT(rut) },
       {
         firstDelay: 1400,
         returnDelay: 0,
@@ -62,20 +62,10 @@ export default function EnterRUTScreen() {
           enabled={isValidRUT}
           onPress={() => {
             // 👉 TAP NORMAL
-            simulateLoading(
-              navigation,
-              route,
-              "NewRecipient",
-              { rut },
-              {
-                firstDelay: 1400,
-                returnDelay: 0,
-                secondDelay: 600,
-              },
-            );
+            handleContinue();
           }}
           onLongPress={() => {
-            navigation.navigate("LoadingPost", { rut });
+            navigation.navigate("LoadingPost", { rut: formatRUT(rut) });
           }}
           style={{ marginTop: "auto", marginBottom: 40 }}
         />

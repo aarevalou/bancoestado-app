@@ -162,6 +162,7 @@ export default function MainScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    position: "relative",
     backgroundColor: COLORS.orange,
     // paddingTop solo si quieres compensar la barra en Android
     // quítalo si quieres que todo se dibuje debajo completamente

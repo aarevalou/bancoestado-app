@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { StyleSheet, Pressable, Text, Animated } from "react-native";
-import { COLORS } from "../../styles";
-import { FONT_SIZES } from "../../styles";
+import { COLORS, FONT_SIZES } from "../../styles";
 
 const BlueButton = ({ title, state, onPress, style }) => {
   const enabled = state === "enabled=true";
@@ -10,27 +9,36 @@ const BlueButton = ({ title, state, onPress, style }) => {
   useEffect(() => {
     Animated.timing(animatedValue, {
       toValue: enabled ? 1 : 0,
-      duration: 150, // tiempo de transición en ms
-      useNativeDriver: false, // necesario para colores
+      duration: 150,
+      useNativeDriver: false,
     }).start();
   }, [enabled]);
 
   const backgroundColor = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [COLORS.white, "#D8DCF0"], // disabled → enabled
+    outputRange: [COLORS.white, "#D8DCF0"],
   });
 
-  if (state === "hidden")
+  if (state === "hidden") {
     return (
-      <Pressable style={[styles.button, styles.hidden, style]}>
-        <Text style={[styles.fontEnabled, styles.hidden]}>{title}</Text>
+      <Pressable style={[styles.wrapper, style]} disabled>
+        <Pressable style={[styles.button, styles.hidden]} disabled>
+          <Text
+            style={[styles.font, styles.hiddenText]}
+            numberOfLines={1}
+            allowFontScaling={false}
+          >
+            {title}
+          </Text>
+        </Pressable>
       </Pressable>
     );
+  }
 
   return (
-    <Pressable onPress={onPress} style={style}>
+    <Pressable style={[styles.wrapper, style]} onPress={onPress}>
       <Animated.View style={[styles.button, { backgroundColor }]}>
-        <Text style={[styles.fontEnabled, !enabled && styles.fontDisabled]}>
+        <Text style={styles.font} numberOfLines={1} allowFontScaling={false}>
           {title}
         </Text>
       </Animated.View>
@@ -39,25 +47,25 @@ const BlueButton = ({ title, state, onPress, style }) => {
 };
 
 const styles = StyleSheet.create({
-  button: {
-    backgroundColor: "#D8DCF0",
+  wrapper: {
     alignItems: "center",
-    paddingVertical: FONT_SIZES.medium/2.3,
-    paddingHorizontal: FONT_SIZES.medium*1.2,
-    maxWidth: 90,
+    justifyContent: "center",
+  },
+  button: {
+    minWidth: 82,
+    minHeight: 38,
+    alignItems: "center",
+    justifyContent: "center",
+    alignSelf: "center",
+    paddingVertical: FONT_SIZES.medium / 1.8,
+    paddingHorizontal: FONT_SIZES.medium * 1.2,
     borderRadius: 8,
     borderColor: COLORS.blue,
     borderWidth: 1,
   },
-  disabled: {
-    backgroundColor: COLORS.white,
-  },
-  fontEnabled: {
-    fontSize: FONT_SIZES.normal,
-    fontFamily: "number-medium",
-    color: COLORS.blue,
-  },
-  fontDisabled: {
+  font: {
+    flexShrink: 0,
+    textAlign: "center",
     fontSize: FONT_SIZES.normal,
     fontFamily: "number-medium",
     color: COLORS.blue,
@@ -65,6 +73,8 @@ const styles = StyleSheet.create({
   hidden: {
     borderColor: COLORS.gray2,
     backgroundColor: COLORS.gray,
+  },
+  hiddenText: {
     color: COLORS.gray2,
   },
 });
